@@ -8,14 +8,17 @@
 '''
 
 def human_size(n_bytes):
-    if n_bytes < 1024:
-        return f"{n_bytes} B"
-    elif n_bytes < 1024 ** 2:
-        return f"{n_bytes / 1024:.1f} KB"
-    elif n_bytes < 1024 ** 3:
-        return f"{n_bytes / (1024 ** 2):.1f} MB"
-    else:
-        return f"{n_bytes / (1024 ** 3):.1f} GB"
+    """Convert a byte count to a human-readable string."""
+    units = ["B", "KB", "MB", "GB", "TB"]
+    size = n_bytes
+    for unit in units:
+        if size < 1024:
+            if unit == "B":
+                return f'{size} {unit}'    # B 不带小数
+            return f'{size:.1f} {unit}'         # 其他单位保留 1 位小数
+        size = size / 1024              # 还不够小：除以 1024，进入下一个单位
+    return f'{size:1f} {unit}'                 # 循环走完了，比 1024 TB 还大
+
 
 if __name__ == "__main__":
     print(human_size(0))
